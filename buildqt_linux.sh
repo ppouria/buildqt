@@ -44,7 +44,7 @@ make -j"$(nproc)" build_sw
 make install_sw
 
 #qtbase
-# Qt 6.8+ builds localized time-zone names into QtCore (~4 MB); Throne never shows them.
+# Qt 6.8+ builds localized time-zone names into QtCore (~4 MB); RebConnect never shows them.
 TZ_LOCALE=""
 IFS=. read -r QT_MAJOR QT_MINOR _ <<<"$QT_VERSION"
 if (( QT_MAJOR * 100 + QT_MINOR >= 608 )); then TZ_LOCALE="-no-feature-timezone_locale"; fi
