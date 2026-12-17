@@ -100,7 +100,7 @@ jobs:
           curl -fL -o $mod-everywhere-src.zip https://download.qt.io/official_releases/qt/${SHORT_VER}/${{ env.QT_VERSION }}/submodules/$mod-everywhere-src-${{ env.QT_VERSION }}.zip
           7z x -y -bso0 -bsp0 -o${{ env.QT_VERSION }} $mod-everywhere-src.zip
         done
-        curl -fL -o openssl.7z https://github.com/ppouria/env_windows_legacy/releases/download/latest/openssl_${{ matrix.arch }}.7z
+        curl -fL -o openssl.7z https://github.com/throneproj/env_windows_legacy/releases/download/latest/openssl_${{ matrix.arch }}.7z
         7z x openssl.7z
 
     - name: Build Qt

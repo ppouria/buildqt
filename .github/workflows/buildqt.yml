@@ -70,7 +70,7 @@ jobs:
         7z x -y -bso0 -bsp0 -o${{ env.QT_VERSION }} qttranslations-everywhere-src.zip
         curl -L -o qtsvg-everywhere-src.zip https://download.qt.io/official_releases/qt/${SHORT_VER}/${{ env.QT_VERSION }}/submodules/qtsvg-everywhere-src-${{ env.QT_VERSION }}.zip
         7z x -y -bso0 -bsp0 -o${{ env.QT_VERSION }} qtsvg-everywhere-src.zip
-        curl -L -o openssl.7z https://github.com/ppouria/env_windows_legacy/releases/download/latest/openssl_${{ matrix.arch }}.7z
+        curl -L -o openssl.7z https://github.com/throneproj/env_windows_legacy/releases/download/latest/openssl_${{ matrix.arch }}.7z
         7z x openssl.7z
 
     - name: Build Qt
