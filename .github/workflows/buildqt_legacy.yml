@@ -8,7 +8,7 @@ on:
         required: true
         default: "6.12.1"
       qtbase_ref:
-        description: "throneproj/qtbase branch, tag or commit"
+        description: "ppouria/qtbase branch, tag or commit"
         required: true
         default: "legacy/6.12.1"
       targets:
@@ -31,12 +31,12 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         QTBASE_REF: ${{ github.event.inputs.qtbase_ref }}
       run: |
-        sha=$(gh api "repos/throneproj/qtbase/commits/$QTBASE_REF" --jq .sha)
-        echo "throneproj/qtbase $QTBASE_REF = $sha"
-        echo "throneproj/qtbase \`$QTBASE_REF\` = $sha" >> "$GITHUB_STEP_SUMMARY"
-        conf=$(gh api -H "Accept: application/vnd.github.raw+json" "repos/throneproj/qtbase/contents/.cmake.conf?ref=$sha")
+        sha=$(gh api "repos/ppouria/qtbase/commits/$QTBASE_REF" --jq .sha)
+        echo "ppouria/qtbase $QTBASE_REF = $sha"
+        echo "ppouria/qtbase \`$QTBASE_REF\` = $sha" >> "$GITHUB_STEP_SUMMARY"
+        conf=$(gh api -H "Accept: application/vnd.github.raw+json" "repos/ppouria/qtbase/contents/.cmake.conf?ref=$sha")
         if ! grep -qF "set(QT_REPO_MODULE_VERSION \"$QT_VERSION\")" <<< "$conf"; then
-          echo "throneproj/qtbase $sha is not Qt $QT_VERSION" >&2
+          echo "ppouria/qtbase $sha is not Qt $QT_VERSION" >&2
           exit 1
         fi
         echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -94,7 +94,7 @@ jobs:
         FULL_VER="${{ env.QT_VERSION }}"
         SHORT_VER="${FULL_VER%.*}"
         mkdir -p ${{ env.QT_VERSION }}/qtbase-everywhere-src-${{ env.QT_VERSION }}
-        curl -fL -o qtbase-everywhere-src.tar.gz https://github.com/throneproj/qtbase/archive/$QTBASE_SHA.tar.gz
+        curl -fL -o qtbase-everywhere-src.tar.gz https://github.com/ppouria/qtbase/archive/$QTBASE_SHA.tar.gz
         tar -xzf qtbase-everywhere-src.tar.gz -C ${{ env.QT_VERSION }}/qtbase-everywhere-src-${{ env.QT_VERSION }} --strip-components=1
         for mod in qttools qttranslations qtsvg; do
           curl -fL -o $mod-everywhere-src.zip https://download.qt.io/official_releases/qt/${SHORT_VER}/${{ env.QT_VERSION }}/submodules/$mod-everywhere-src-${{ env.QT_VERSION }}.zip
@@ -163,7 +163,7 @@ jobs:
         FULL_VER="${{ env.QT_VERSION }}"
         SHORT_VER="${FULL_VER%.*}"
         mkdir -p ${{ env.QT_VERSION }}/qtbase-everywhere-src-${{ env.QT_VERSION }}
-        curl -fL -o qtbase-everywhere-src.tar.gz https://github.com/throneproj/qtbase/archive/$QTBASE_SHA.tar.gz
+        curl -fL -o qtbase-everywhere-src.tar.gz https://github.com/ppouria/qtbase/archive/$QTBASE_SHA.tar.gz
         tar -xzf qtbase-everywhere-src.tar.gz -C ${{ env.QT_VERSION }}/qtbase-everywhere-src-${{ env.QT_VERSION }} --strip-components=1
         for mod in qtsvg qttools qttranslations; do
           curl -fL -o $mod-everywhere-src.tar.xz https://download.qt.io/official_releases/qt/${SHORT_VER}/${{ env.QT_VERSION }}/submodules/$mod-everywhere-src-${{ env.QT_VERSION }}.tar.xz
